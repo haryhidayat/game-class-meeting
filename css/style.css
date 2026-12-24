@@ -93,3 +93,4 @@ dialog h2{font-size:29px;font-weight:800}dialog .in{padding:18px 24px 24px;displ
 .mushaf p{font-family:"Amiri Quran","Traditional Arabic",serif;font-weight:400;direction:rtl;text-align:right;font-size:clamp(28px,4vw,36px);line-height:2.3;border-bottom:1px solid #eadfc0;padding:4px 0}
 .mushaf p.bas{text-align:center;color:#1f6b45}.mushaf p i{font-style:normal;color:#8a6d1d;margin-inline-start:8px;white-space:nowrap}
 .mushaf div.arti{font:600 15px/1.5 Nunito,sans-serif;color:#4a6357;padding:4px 0 8px}
+.kredit{text-align:center;font-size:13px;font-weight:800;opacity:.7;padding:4px 0 12px;margin:0}
