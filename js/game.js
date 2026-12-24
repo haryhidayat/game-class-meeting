@@ -150,7 +150,7 @@ let calon=null,sibuk=false;
 async function kirim(btn,teks,err,f){if(sibuk)return;sibuk=true;const t=btn.textContent;btn.disabled=true;btn.textContent=teks;salah('',err);try{await f()}catch(e){salah(e.message,err)}finally{sibuk=false;btn.disabled=false;btn.textContent=t}}
 const siapa=n=>({nama:n??S.nama,kelas:S.kls,rombel:S.rom});
 function tampil(r){
-  if(r.status=='ada'){calon=r.siswa;S.av=calon.avatar;S.col=calon.slayer;dress();const n=Object.keys(calon.nilai).length,p=Object.values(calon.nilai).reduce((a,b)=>a+b,0);$('n3').textContent=calon.nama;$('d3').textContent=`Kelas ${calon.kelas} ${rapi(calon.rombel)}. ${n?`${p} poin dari ${n} lomba.`:'Belum ada lomba yang selesai.'}`;layar('s3')}
+  if(r.status=='ada'){calon=r.siswa;calon.nilai||={};S.av=calon.avatar;S.col=calon.slayer;dress();const n=Object.keys(calon.nilai).length,p=Object.values(calon.nilai).reduce((a,b)=>a+b,0);$('n3').textContent=calon.nama;$('d3').textContent=`Kelas ${calon.kelas} ${rapi(calon.rombel)}. ${n?`${p} poin dari ${n} lomba.`:'Belum ada lomba yang selesai.'}`;layar('s3')}
   else if(r.status=='mirip'){$('mr').replaceChildren(...r.nama.map(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>kirim(b,'Membuka...','err',async()=>tampil(await API.panggil('masuk',{...siapa(n),pasti:true})));return b}));$('baru').textContent=`Bukan, saya ${S.nama}`;layar('s4')}
   else{$('n2').textContent=S.nama;press($('av'),S.av);press($('sw'),S.col);salah('','err2');layar('s2')}}
 $('f').onsubmit=e=>{e.preventDefault();S.nama=$('nama').value.trim().replace(/\s+/g,' ');if(!/^\p{L}[\p{L}\d .'-]*$/u.test(S.nama)||S.nama.length<2){salah('Isi nama panggilanmu dengan huruf, minimal 2 huruf.');$('nama').focus();return}
@@ -162,9 +162,13 @@ $('lanjut').onclick=()=>mulai(calon);
 $('bukan').onclick=()=>{layar('f');salah(`Nama ${calon.nama} sudah dipakai di kelas ini. Tambahkan huruf, misalnya ${calon.nama} R.`);$('nama').focus()};
 document.querySelector('[data-back]').onclick=()=>layar('f');
 function mulai(s){Object.assign(S,{id:s.id,nama:s.nama,kls:String(s.kelas),rom:s.rombel,av:s.avatar,col:+s.slayer,nilai:{...s.nilai},koin:s.koin||0,sehat:s.sehat||0,harian:JSON.parse(JSON.stringify(s.harian||{})),ops:[...(s.ops||[])]});for(const q of API.antre())if(q.id==S.id)API.terapkan(S,q);dress();enter()}
+function bukaMenu(v){$('hud').classList.toggle('buka',v);$('menu').textContent=v?'Tutup':'Menu';$('menu').setAttribute('aria-expanded',v)}
+$('menu').onclick=()=>bukaMenu(!$('hud').classList.contains('buka'));
+for(const i of ['rt','em'])$(i).addEventListener('click',e=>{if(e.target.closest('button'))bukaMenu(false)});
+$('c').addEventListener('pointerdown',()=>bukaMenu(false));
 function hud(){$('hn').textContent=S.nama;$('hk').textContent=`Kelas ${S.kls} ${rapi(S.rom)}`;$('pts').textContent=total()+' poin';$('koin').textContent=S.koin+' koin jajan';$('pk').textContent=`${pangkat()}, ${Object.keys(S.nilai).length} dari ${L.length} lomba`}
 const status=()=>{const n=API.antre().length;$('simpan').textContent=API.lokal?'Mode coba':n?'Menunggu internet untuk menyimpan':'Nilai tersimpan'};API.berubah=status;
-function enter(){mode='play';S.on=true;$('reg').hidden=true;$('hud').hidden=false;document.activeElement?.blur();yaw=0;pit=.2;P.rotation.y=Math.PI;hud();status();daftarLomba();OL_.masuk()}
+function enter(){mode='play';bukaMenu(false);S.on=true;$('reg').hidden=true;$('hud').hidden=false;document.activeElement?.blur();yaw=0;pit=.2;P.rotation.y=Math.PI;hud();status();daftarLomba();OL_.masuk()}
 function keluar(){OL_.pergi();document.querySelectorAll('dialog[open]').forEach(d=>d.close());LB.batal();near=null;$('near').hidden=true;$('hud').hidden=true;Object.assign(S,{id:'',nama:'',on:false,nilai:{},koin:0,sehat:0,harian:{},ops:[],av:'l',col:0});calon=null;$('nama').value='';rombel();S.rom='';salah('');dress();P.position.set(5.6,.02,37.6);P.rotation.set(0,0,0);yaw=0;mode='reg';layar('f');$('reg').hidden=false}
 $('ganti').onclick=keluar;
 const pangkat=()=>{const t=total();return t>=1100?'Juara':t>=700?'Bintang':t>=300?'Jagoan':'Pemula'};
