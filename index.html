@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class Meeting SDIT Al-Multazam</title>
+<meta name="claude:search" content="Game edukatif 3D class meeting sekolah dasar. Pemain masuk dengan nama panggilan dan kelas, berjalan keliling sekolah low-poly, lalu memainkan 15 lomba seperti balon matematika, pesawat nusantara, tarik tambang hitung, balap karung ketik, robot koding, dan cerdas cermat. Ada papan juara kelas dan teman yang tampil bersama. 3D school game, educational minigames, party game.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="c" aria-label="Sekolah 3D"></canvas>
+
+<section id="reg"><header><h1>Class Meeting</h1><p>SDIT Al-Multazam</p></header>
+<form id="f" novalidate>
+<div><label for="nama">Nama panggilan</label><input id="nama" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Contoh: Fatih"></div>
+<div><label for="kls">Kelas</label><select id="kls"></select></div>
+<div><label for="rom">Nama kelas</label><select id="rom"></select></div>
+<p id="err" role="alert" hidden></p>
+<button class="go" id="masuk">Masuk</button>
+<small id="info1"></small>
+</form>
+<div class="st" id="s2" hidden><h2>Halo, <span id="n2"></span>!</h2><p>Ini pertama kali kamu ikut. Pilih avatarmu.</p>
+<fieldset><legend>Avatar</legend><div class="two pick" id="av"><button type="button" data-v="l" aria-pressed="true">Putra</button><button type="button" data-v="p" aria-pressed="false">Putri</button></div></fieldset>
+<fieldset><legend>Warna slayer</legend><div class="sw" id="sw"></div></fieldset>
+<p id="err2" role="alert" hidden></p>
+<button class="go" id="daftar">Daftar dan mulai</button><button type="button" data-back>Kembali</button></div>
+<div class="st" id="s3" hidden><h2>Selamat datang lagi!</h2><p class="big" id="n3"></p><p id="d3"></p><button class="go" id="lanjut">Ini saya, lanjutkan</button><button type="button" id="bukan">Bukan saya</button></div>
+<div class="st" id="s4" hidden><h2>Maksudmu yang ini?</h2><p>Ada nama yang mirip di kelasmu. Kalau itu kamu, klik namanya.</p><div class="st" style="padding:0" id="mr"></div><button type="button" id="baru"></button></div>
+</section>
+
+<div id="hud" hidden>
+<div id="me"><div><b class="t" id="hn"></b><span id="hk"></span><span id="pk"></span><span id="simpan"></span><span id="ol"></span></div><div class="angka"><div id="pts" class="t">0 poin</div><div id="koin" class="t">0 koin jajan</div></div></div>
+<div id="rt"><canvas id="map" width="316" height="302" aria-label="Peta sekolah"></canvas><button id="bl">Daftar lomba</button><button id="ba">Amalan hari ini</button><button id="jb">Papan juara</button><button id="ganti">Ganti pemain</button></div>
+<div id="help">WASD: jalan. Shift: lari. Seret layar: putar kamera. 1-4: sapa.</div>
+<div id="em"></div>
+<div id="near" hidden><div><div class="t" id="nt"></div><p id="nc"></p></div><button class="go" id="no">Buka (E)</button></div>
+</div>
+<dialog id="list"><header><h2>Lomba dan tempat</h2><button data-x>Tutup</button></header><div class="in" id="ls"></div></dialog>
+<dialog id="info"><header><h2 id="it"></h2><button data-x>Tutup</button></header><div class="in"><dl><div><dt>Cabang</dt><dd id="i1"></dd></div><div><dt>Cara main</dt><dd id="i2"></dd></div><div><dt>Lokasi</dt><dd id="i3"></dd></div></dl><p id="i4"></p><div class="row"><button class="go" id="play">Mulai main</button></div></div></dialog>
+
+<dialog id="am"><header><h2 id="amj"></h2><button data-x>Tutup</button></header><div class="in" id="ami"></div></dialog>
+
+<div id="joy" aria-hidden="true"><i></i></div>
+<div id="arena" hidden>
+<div id="atas"><button id="kel">Keluar</button><div id="kartu"><p id="ak"></p><div id="aq" class="t"></div><div id="ax" hidden></div><div id="bar" hidden><i></i></div></div><div id="skor" class="t">0</div></div>
+<div id="pesan" class="t" aria-live="polite"></div>
+<div id="kon"></div></div>
+<div id="hasil" hidden><div><div id="bin"></div><h2 id="hj"></h2><p id="hp"></p><div class="row"><button class="go" id="hu">Main lagi</button><button id="hl">Lomba lain</button><button id="hk2">Jelajah</button></div></div></div>
+<div id="kabar" aria-live="polite"></div>
+<dialog id="jr"><header><h2>Papan juara kelas</h2><button data-x>Tutup</button></header><div class="in" id="jl"></div></dialog>
+
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/firebase-app-compat.js"></script>
+<script src="js/lib/firebase-auth-compat.js"></script>
+<script src="js/lib/firebase-database-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/soal.js"></script>
+<script src="js/online.js"></script>
+<script src="js/lomba.js"></script>
+<script src="js/sekolah.js"></script>
+<script src="js/game.js"></script>
+<script src="js/quran.js"></script>
+<script src="js/amalan.js"></script>
+</body></html>
