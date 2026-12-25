@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "siswa": {
+      "$kls": {
+        ".read": "auth != null",
+        "$nama": {
+          ".write": "auth != null && (newData.exists() || root.child('admin').child(auth.uid).val() === true)",
+          ".validate": "newData.hasChildren(['nama','kelas','rombel'])",
+          "nama": {
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          },
+          "koin": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "nilai": {
+            "$lomba": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            }
+          }
+        }
+      }
+    },
+    "papan": {
+      ".read": "auth != null",
+      "$kls": {
+        "$nama": {
+          ".write": "auth != null && (newData.exists() || root.child('admin').child(auth.uid).val() === true)",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1500"
+        }
+      }
+    },
+    "hadir": {
+      "$ruang": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['n','p'])"
+        }
+      }
+    },
+    "admin": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
